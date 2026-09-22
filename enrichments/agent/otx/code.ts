@@ -9,11 +9,14 @@ interface AgentEnrichmentResult {
   data: Record<string, unknown>;
 }
 
-async function enrich(
-  artifact: string,
-  artifactType: string,
-  credentials: Record<string, string>,
-): Promise<AgentEnrichmentResult> {
+async function enrich(ctx: {
+  artifact: string;
+  artifact_type: string;
+  credentials: Record<string, string>;
+}): Promise<AgentEnrichmentResult> {
+  // Sandbox contract: the platform calls `enrich(ctx)` with ONE context
+  // object ({ mode, artifact, artifact_type, credentials, scope }).
+  const { artifact, artifact_type: artifactType, credentials } = ctx;
   const typePath = getTypePath(artifactType);
 
   const res = await fetch(
