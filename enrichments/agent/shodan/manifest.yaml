@@ -4,7 +4,7 @@ category: agent
 description: "IP and host reconnaissance — ports, vulnerabilities, services"
 icon: search
 author: stnmrshx
-version: 2
+version: 3
 requires_credential: required
 credential_fields:
   - name: API_KEY
@@ -18,6 +18,9 @@ allowed_domains:
   # /dns/resolve endpoint (see code.ts).
   - cloudflare-dns.com
   - dns.google
+  # Free, key-less host data fallback for membership-gated (403) / missing (404)
+  # IP lookups on the main Shodan API.
+  - internetdb.shodan.io
 config:
   color: red
   artifact_types: [ip, domain]
